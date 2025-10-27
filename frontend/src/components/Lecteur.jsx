@@ -7,6 +7,7 @@ export function Lecteur() {
   const [musicCurrentTime, setMusicCurrentTime] = useState('00:00');
   const [musicTotalLength, setMusicTotalLength] = useState('--:--');
   const [volume, setVolume] = useState(100);
+  const [isLyricsVisible, setIsLyricsVisible] = useState(false);
   const currentAudio = useRef();
 
   const handleMusicProgress = (e) => {
@@ -50,56 +51,80 @@ export function Lecteur() {
   };
 
   return (
-    <div className="music-player-container">
-      <audio src="/audio/IZY_Henika.mp3"
-        ref={currentAudio}
-        onTimeUpdate={handleAudioUpdate}
-      >
-      </audio>
-      <div className="music-player-details">
-        <img src="/images/default-cover.jpg" alt="Song's image" className="music-image" />
-        <div className="music-info">
-          {/* <div className="music-player">Music Player</div> */}
+    <>
+      <div className="music-player-container">
+        <audio src="/audio/IZY_Henika.mp3"
+          ref={currentAudio}
+          onTimeUpdate={handleAudioUpdate}
+        >
+        </audio>
+        <div className="music-player-details">
+          <img src="/images/default-cover.jpg" alt="Song's image" className="music-image" />
+          <div className="music-info">
+            {/* <div className="music-player">Music Player</div> */}
 
-          <div className="marquee-container">
-            <div className="music-title">IZY</div>
+            <div className="marquee-container">
+              <div className="music-title">IZY</div>
+            </div>
+
+            <div className="marquee-container">
+              <div className="singer">Henika</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="music-player-controller">
+          <div className="controls">
+            <img src="/images/previous-lecteur.png" alt="previous" className="previous" />
+            <img src={isAudioPlaying ? "/images/pause-lecteur.png" : "/images/play-lecteur.png"} alt="play or pause" className="play pause" onClick={handleAudioPlay} />
+            <img src="/images/next-lecteur.png" alt="next" className="next" />
           </div>
 
-          <div className="marquee-container">
-            <div className="singer">Henika</div>
+          <div className="current-time">{musicCurrentTime}</div>
+
+          <input type="range" name="music-bar" className="music-bar" value={audioProgress} onChange={handleMusicProgress} />
+
+          <div className="end-time">{musicTotalLength}</div>
+
+          <div className="volume-control">
+            <img src="/images/volume.png" alt="volume" className="volume-icon" />
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value={volume}
+              onChange={handleVolumeChange}
+              className="volume-slider"
+            />
+          </div>
+
+          <div className="arrow" onClick={() => setIsLyricsVisible(true)}>
+            <img src="/images/arrow-above.png" alt="Icône flèche haut" className="arrow-icon" />
           </div>
         </div>
       </div>
 
-      <div className="music-player-controller">
-        <div className="controls">
-          <img src="/images/previous-lecteur.png" alt="previous" className="previous" />
-          <img src={isAudioPlaying ? "/images/pause-lecteur.png" : "/images/play-lecteur.png"} alt="play or pause" className="play pause" onClick={handleAudioPlay} />
-          <img src="/images/next-lecteur.png" alt="next" className="next" />
-        </div>
-
-        <div className="current-time">{musicCurrentTime}</div>
-
-        <input type="range" name="music-bar" className="music-bar" value={audioProgress} onChange={handleMusicProgress} />
-        
-        <div className="end-time">{musicTotalLength}</div>
-
-        <div className="volume-control">
-          <img src="/images/volume.png" alt="volume" className="volume-icon" />
-          <input
-            type="range"
-            min="0"
-            max="100"
-            value={volume}
-            onChange={handleVolumeChange}
-            className="volume-slider"
-          />
-        </div>
-
-        <div className="arrow">
-          <img src="/images/arrow-above.png" alt="Icône flèche haut" className="arrow-icon" />
-        </div>
-      </div>
-    </div>
+      {/* Fenêtre des lyrics eto */}
+      {
+        isLyricsVisible && (
+          <div className="lyrics-overlay">
+            <div className="lyrics-content">
+              <button className="close-button" onClick={() => setIsLyricsVisible(false)}>✖</button>
+              <div className="lyrics-left">
+                <img src="/images/default-cover.jpg" alt="cover" className="lyrics-cover" />
+              </div>
+              <div className="lyrics-right">
+                <h2>IZY — Henika</h2>
+                <p>
+                  Izay rehetra ilaiko D ao aminao<br />
+                  Ao aminao oh<br />
+                  Ao aminao oh<br />
+                </p>
+              </div>
+            </div>
+          </div>
+        )
+      }
+    </>
   );
 }

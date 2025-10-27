@@ -93,7 +93,7 @@
   align-items: center;
   flex: 1;
   /* background-color: rgb(220, 18, 156); */
-  width: 28vw;
+  /* width: 28vw; */
 }
 
 .manage-music .duration {
