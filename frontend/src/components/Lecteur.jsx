@@ -6,6 +6,7 @@ export function Lecteur() {
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [musicCurrentTime, setMusicCurrentTime] = useState('00:00');
   const [musicTotalLength, setMusicTotalLength] = useState('--:--');
+  const [volume, setVolume] = useState(100);
   const currentAudio = useRef();
 
   const handleMusicProgress = (e) => {
@@ -40,7 +41,13 @@ export function Lecteur() {
 
     const progress = parseInt((currentAudio.current.currentTime / currentAudio.current.duration) * 100);
     setAudioProgress(isNaN(progress) ? 0 : progress);
-  }
+  };
+
+  const handleVolumeChange = (e) => {
+    const newVolume = e.target.value;
+    setVolume(newVolume);
+    currentAudio.current.volume = newVolume / 100;
+  };
 
   return (
     <div className="music-player-container">
@@ -50,8 +57,9 @@ export function Lecteur() {
       >
       </audio>
       <div className="music-player-details">
+        <img src="/images/default-cover.jpg" alt="Song's image" className="music-image" />
         <div className="music-info">
-          <div className="music-player">Music Player</div>
+          {/* <div className="music-player">Music Player</div> */}
 
           <div className="marquee-container">
             <div className="music-title">IZY</div>
@@ -61,19 +69,35 @@ export function Lecteur() {
             <div className="singer">Henika</div>
           </div>
         </div>
-        <img src="/images/default-cover.jpg" alt="Song's image" className="music-image" />
       </div>
 
       <div className="music-player-controller">
-        <div className="duration-music">
-          <div className="current-time">{musicCurrentTime}</div>
-          <div className="end-time">{musicTotalLength}</div>
-        </div>
-        <input type="range" name="music-bar" className="music-bar" value={audioProgress} onChange={handleMusicProgress} />
         <div className="controls">
           <img src="/images/previous-lecteur.png" alt="previous" className="previous" />
           <img src={isAudioPlaying ? "/images/pause-lecteur.png" : "/images/play-lecteur.png"} alt="play or pause" className="play pause" onClick={handleAudioPlay} />
           <img src="/images/next-lecteur.png" alt="next" className="next" />
+        </div>
+
+        <div className="current-time">{musicCurrentTime}</div>
+
+        <input type="range" name="music-bar" className="music-bar" value={audioProgress} onChange={handleMusicProgress} />
+        
+        <div className="end-time">{musicTotalLength}</div>
+
+        <div className="volume-control">
+          <img src="/images/volume.png" alt="volume" className="volume-icon" />
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value={volume}
+            onChange={handleVolumeChange}
+            className="volume-slider"
+          />
+        </div>
+
+        <div className="arrow">
+          <img src="/images/arrow-above.png" alt="Icône flèche haut" className="arrow-icon" />
         </div>
       </div>
     </div>

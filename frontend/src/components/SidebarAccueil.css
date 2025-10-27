@@ -1,4 +1,19 @@
 /* CSS du sidebar de l'accueil */
+.sidebar-accueil {
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+
+  position: fixed;
+  top: 66px;
+  left: 0;
+  bottom: 60px;
+
+  box-shadow: 1px 0 1px rgba(0, 0, 0, 0.2);
+
+
+  z-index: 100;
+}
 
 /* Profil */
 .profile-container {
@@ -22,28 +37,12 @@
   font-size: 12px;
 }
 
-.sidebar-accueil {
-  display: flex;
-  flex-direction: column;
-  width: 200px;
-
-  position: fixed;
-  top: 0;
-  left: 0;
-  bottom: 0;
-
-  padding-top: 32px;
-  box-shadow: 1px 0 1px rgba(0, 0, 0, 0.2);
-
-
-  z-index: 100;
-}
-
 /* Le Menu */
 .composant-menu {
   display: flex;
   flex-direction: column;
   width: 188px;
+  padding-top: 50px;
 }
 
 .composant {

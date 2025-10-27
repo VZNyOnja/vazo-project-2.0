@@ -37,10 +37,10 @@ export function SidebarAccueil() {
   return (
     <div className="sidebar-accueil">
       {/* <div className="menu-sidebar"> */}
-        <div className="profile-container">
+        {/* <div className="profile-container">
           <img className="profile-image" src="/images/avatar.jpg" alt="Profil de l'utilisateur" />
           <p className="profile-name">Antsa Patricia RAK</p>
-        </div>
+        </div> */}
         <div className="composant-menu">
           {menuItems.map((item, index) => {
             return (
@@ -59,7 +59,7 @@ export function SidebarAccueil() {
             );
           })}
         </div>
-      </div>
-    // </div>
+      {/* </div> */}
+    </div>
   );
 }
